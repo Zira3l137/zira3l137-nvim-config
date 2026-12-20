@@ -1,6 +1,5 @@
----@module 'lazy'
----@type LazySpec
 return {
   'sphamba/smear-cursor.nvim',
-  opts = {},
+  event = 'VeryLazy',
+  config = function() require('smear_cursor').setup {} end,
 }

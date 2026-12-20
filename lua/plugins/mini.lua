@@ -1,43 +1,29 @@
----@module 'lazy'
----@type LazySpec
+-- https://github.com/nvim-mini/mini.nvim
 return {
-  { -- Collection of various small independent plugins/modules
-    'nvim-mini/mini.nvim',
-    config = function()
-      -- Better Around/Inside textobjects
-      --
-      -- Examples:
-      --  - va)  - [V]isually select [A]round [)]paren
-      --  - yinq - [Y]ank [I]nside [N]ext [Q]uote
-      --  - ci'  - [C]hange [I]nside [']quote
-      require('mini.ai').setup { n_lines = 500 }
+  'nvim-mini/mini.nvim',
+  priority = 900, -- icons must exist before UI plugins load
+  config = function()
+    -- Icons for every plugin (snacks, lualine, render-markdown, ...).
+    -- Replaces nvim-web-devicons; the mock keeps plugins that require it working.
+    require('mini.icons').setup()
+    MiniIcons.mock_nvim_web_devicons()
 
-      -- Add/delete/replace surroundings (brackets, quotes, etc.)
-      --
-      -- - saiw) - [S]urround [A]dd [I]nner [W]ord [)]Paren
-      -- - sd'   - [S]urround [D]elete [']quotes
-      -- - sr)'  - [S]urround [R]eplace [)] [']
-      require('mini.surround').setup {
-        mappings = {
-          add = 'S',
-          delete = 'ds',
-          find = 'fs',
-          find_left = 'Fs',
-          replace = 'cs',
-        },
-      }
+    -- Better around/inside textobjects: va), yinq, ci'
+    require('mini.ai').setup { n_lines = 500 }
 
-      require('mini.move').setup()
+    -- Surround: S (add), ds (delete), cs (replace), fs/Fs (find)
+    require('mini.surround').setup {
+      mappings = {
+        add = 'S',
+        delete = 'ds',
+        find = 'fs',
+        find_left = 'Fs',
+        replace = 'cs',
+      },
+    }
 
-      require('mini.splitjoin').setup()
-
-      require('mini.notify').setup()
-
-      require('mini.tabline').setup()
-
-      -- ... and there is more!
-      --  Check out: https://github.com/nvim-mini/mini.nvim
-    end,
-  },
+    require('mini.move').setup()
+    require('mini.splitjoin').setup()
+    require('mini.tabline').setup()
+  end,
 }
--- vim: ts=2 sts=2 sw=2 et
