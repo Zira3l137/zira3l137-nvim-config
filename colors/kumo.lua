@@ -1,0 +1,197 @@
+-- Kumo · local colorscheme for Neovim
+local p = require 'kumo.palette'
+vim.o.background = 'dark'
+vim.cmd 'highlight clear'
+vim.g.colors_name = 'kumo'
+
+local function hl(names, spec)
+  if type(spec) == 'string' then spec = { link = spec } end
+  for name in names:gmatch '%S+' do
+    vim.api.nvim_set_hl(0, name, spec)
+  end
+end
+
+-- Windows Terminal, Zed and :terminal share the same ANSI indices.
+local ansi = {
+  p.shadow, p.coral, p.moss, p.gold, p.mist, p.rose, p.jade, p.ivory,
+  p.quiet, '#FFB29E', '#D1E9AC', p.honey, '#BFDEF0', '#F3CCDC', '#B2EBD5', p.cream,
+}
+for i, color in ipairs(ansi) do
+  vim.g['terminal_color_' .. (i - 1)] = color
+end
+
+-- Editing surface. Spaces are visible in the user's listchars configuration.
+hl('Normal', { fg = p.ivory, bg = p.ink })
+hl('NormalNC Terminal', 'Normal')
+hl('NormalFloat', { fg = p.ivory, bg = p.float })
+hl('FloatBorder', { fg = p.quiet, bg = p.float })
+hl('FloatTitle', { fg = p.gold, bg = p.float, bold = true })
+hl('FloatFooter', { fg = p.sage, bg = p.float })
+hl('WinSeparator VertSplit MsgSeparator', { fg = p.edge })
+hl('EndOfBuffer', { fg = p.ink })
+hl('NonText Whitespace SpecialKey', { fg = p.edge })
+hl('Conceal', { fg = p.sage })
+hl('SignColumn FoldColumn', { fg = p.quiet })
+hl('Folded', { fg = p.sage, bg = p.panel, italic = true })
+hl('LineNr LineNrAbove LineNrBelow', { fg = p.quiet })
+hl('CursorLineNr', { fg = p.gold, bold = true })
+hl('CursorLine CursorColumn', { bg = p.line })
+hl('CursorLineSign', 'SignColumn')
+hl('CursorLineFold', 'FoldColumn')
+hl('ColorColumn', { bg = p.panel })
+hl('Cursor lCursor TermCursor', { fg = p.ink, bg = p.gold })
+hl('Visual VisualNOS', { bg = p.selection })
+hl('Search', { fg = p.cream, bg = '#634C22' })
+hl('IncSearch CurSearch Substitute', { fg = p.ink, bg = p.gold, bold = true })
+hl('MatchParen', { fg = p.honey, bg = p.selection, bold = true, underline = true })
+hl('QuickFixLine', { bg = p.pine, bold = true })
+hl('StatusLine WinBar', { fg = p.leaf, bg = p.panel })
+hl('StatusLineNC WinBarNC TabLine', { fg = p.sage, bg = p.shadow })
+hl('TabLineFill', { bg = p.shadow })
+hl('TabLineSel', { fg = p.gold, bg = p.ink, bold = true })
+hl('MsgArea', { fg = p.ivory, bg = p.ink })
+hl('ModeMsg MoreMsg Question', { fg = p.moss, bold = true })
+hl('ErrorMsg', { fg = p.coral, bold = true })
+hl('WarningMsg', { fg = p.gold })
+hl('Title', { fg = p.honey, bold = true })
+hl('Directory', { fg = p.jade })
+hl('Pmenu', 'NormalFloat')
+hl('PmenuSel WildMenu', { fg = p.cream, bg = p.selection, bold = true })
+hl('PmenuMatch PmenuMatchSel', { fg = p.gold, bold = true })
+hl('PmenuSbar', { bg = p.pine })
+hl('PmenuThumb', { bg = p.quiet })
+hl('PmenuKind PmenuKindSel', { fg = p.jade })
+hl('PmenuExtra PmenuExtraSel', { fg = p.sage })
+hl('ComplMatchIns PreInsert', { fg = p.sage, italic = true })
+hl('Added', { fg = p.moss })
+hl('Changed', { fg = p.gold })
+hl('Removed', { fg = p.coral })
+hl('DiffAdd', { bg = p.added })
+hl('DiffChange', { bg = p.changed })
+hl('DiffText', { bg = '#5A4626', bold = true })
+hl('DiffDelete', { fg = p.coral, bg = p.removed })
+hl('diffAdded @diff.plus', 'Added')
+hl('diffChanged @diff.delta', 'Changed')
+hl('diffRemoved @diff.minus', 'Removed')
+
+-- Keep symbols distinguishable by role even without a language server.
+hl('Comment', { fg = p.sage, italic = true })
+hl('Identifier', { fg = p.ivory })
+hl('Statement', { fg = p.gold })
+hl('Keyword Conditional Repeat Exception Label Include', 'Statement')
+hl('Operator', { fg = p.leaf })
+hl('Delimiter', { fg = '#A4BD9E' })
+hl('Function', { fg = p.jade })
+hl('Type', { fg = p.honey })
+hl('StorageClass Structure Typedef', 'Keyword')
+hl('Constant', { fg = p.peach })
+hl('Number Float Boolean', 'Constant')
+hl('String Character', { fg = p.moss })
+hl('PreProc', { fg = p.rose })
+hl('Macro', { fg = p.mist })
+hl('PreCondit Define', 'PreProc')
+hl('Special', { fg = p.mist })
+hl('SpecialChar Tag Debug', 'Special')
+hl('SpecialComment', { fg = p.leaf, italic = true })
+hl('Underlined', { fg = p.jade, underline = true })
+hl('Ignore', { fg = p.quiet })
+hl('Error', { fg = p.coral })
+hl('Todo', { fg = p.ink, bg = p.gold, bold = true })
+
+-- Tree-sitter and semantic tokens, including rust-analyzer.
+hl('@variable @lsp.type.variable @lsp.type.unresolvedReference', 'Identifier')
+hl('@variable.member @property @lsp.type.property @lsp.type.field', { fg = p.leaf })
+hl('@variable.parameter @lsp.type.parameter', { fg = p.ivory, italic = true })
+hl('@variable.builtin @variable.parameter.builtin @lsp.type.selfKeyword', { fg = p.rose, italic = true })
+hl('@module @module.builtin @lsp.type.namespace', { fg = p.leaf })
+hl('@function @function.call @function.method @function.method.call @lsp.type.function @lsp.type.method', 'Function')
+hl('@function.builtin @function.macro @lsp.type.macro @lsp.type.decorator', 'Macro')
+hl('@constructor @type @type.builtin @type.definition @lsp.type.type @lsp.type.class @lsp.type.enum @lsp.type.struct', 'Type')
+hl('@lsp.type.interface @lsp.type.typeParameter @lsp.type.builtinType @lsp.type.selfTypeKeyword', 'Type')
+hl('@attribute @attribute.builtin @lsp.type.attribute @lsp.type.lifetime @label', 'PreProc')
+hl('@constant @constant.builtin @boolean @number @number.float @lsp.type.enumMember @lsp.type.const', 'Constant')
+hl('@keyword @keyword.function @keyword.type @keyword.return @keyword.operator @keyword.import @lsp.type.keyword', 'Keyword')
+hl('@operator @lsp.type.operator', 'Operator')
+hl('@punctuation @punctuation.bracket @punctuation.delimiter', 'Delimiter')
+hl('@punctuation.special @string.escape @string.regexp @string.special', 'Special')
+hl('@string @character', 'String')
+hl('@comment', 'Comment')
+hl('@comment.documentation', 'SpecialComment')
+hl('@tag', 'Keyword')
+hl('@tag.attribute', 'Function')
+hl('@tag.delimiter', 'Delimiter')
+hl('@markup.strong', { bold = true })
+hl('@markup.italic', { italic = true })
+hl('@markup.strikethrough', { strikethrough = true })
+hl('@markup.heading', 'Title')
+hl('@markup.raw', 'String')
+hl('@markup.link @markup.link.url', 'Underlined')
+hl('@markup.link.label', 'Function')
+hl('@markup.list @markup.quote', 'Keyword')
+hl('@lsp.mod.deprecated DiagnosticDeprecated', { strikethrough = true })
+hl('@lsp.typemod.variable.readonly', 'Constant')
+
+-- Signs, floating messages, inlay hints and 0.13 virtual lines.
+local levels = {
+  Error = { p.coral, p.removed }, Warn = { p.gold, p.changed }, Info = { p.mist, p.info },
+  Hint = { p.jade, p.pine }, Ok = { p.moss, p.added },
+}
+for level, colors in pairs(levels) do
+  local base = 'Diagnostic' .. level
+  hl(base, { fg = colors[1] })
+  hl('DiagnosticSign' .. level .. ' DiagnosticFloating' .. level, base)
+  hl('DiagnosticVirtualText' .. level, { fg = colors[1], bg = colors[2] })
+  hl('DiagnosticVirtualLines' .. level, base)
+  hl('DiagnosticUnderline' .. level, { sp = colors[1], undercurl = true })
+  hl('SnacksNotifierTitle' .. level .. ' SnacksNotifierIcon' .. level .. ' SnacksNotifierBorder' .. level, base)
+end
+hl('DiagnosticUnnecessary', { fg = p.quiet })
+hl('SpellBad', 'DiagnosticUnderlineError')
+hl('SpellCap', 'DiagnosticUnderlineWarn')
+hl('SpellRare', 'DiagnosticUnderlineHint')
+hl('SpellLocal', 'DiagnosticUnderlineInfo')
+hl('LspInlayHint', { fg = p.sage, bg = p.panel, italic = true })
+hl('LspCodeLens LspCodeLensSeparator LspInlineCompletion', 'Comment')
+hl('LspReferenceRead LspReferenceText LspReferenceTarget', { bg = p.pine })
+hl('LspReferenceWrite', { bg = p.selection, underline = true })
+hl('LspSignatureActiveParameter', { fg = p.gold, bold = true })
+
+-- mini.tabline, Snacks, blink.cmp, GitSigns, which-key and Markdown.
+hl('MiniTablineCurrent', 'TabLineSel')
+hl('MiniTablineVisible MiniTablineHidden', 'TabLine')
+hl('MiniTablineModifiedCurrent', { fg = p.peach, bg = p.ink, bold = true })
+hl('MiniTablineModifiedVisible MiniTablineModifiedHidden', { fg = p.peach, bg = p.shadow })
+hl('MiniTablineFill', 'TabLineFill')
+hl('MiniTablineTabpagesection', 'StatusLine')
+hl('SnacksDashboardHeader SnacksDashboardKey SnacksDashboardTitle SnacksPickerTitle', 'Title')
+hl('SnacksDashboardIcon SnacksPickerDirectory SnacksPickerGitBranch', 'Directory')
+hl('SnacksDashboardDesc SnacksPickerFile', 'Identifier')
+hl('SnacksPickerDir SnacksPickerComment SnacksPickerDimmed', { fg = p.sage })
+hl('SnacksPickerMatch SnacksPickerSelected SnacksPickerPrompt SnacksPickerTotals', 'PmenuMatch')
+hl('SnacksPickerListCursorLine SnacksPickerPreviewCursorLine', { bg = p.pine })
+hl('SnacksIndent SnacksIndentBlank', { fg = p.edge })
+hl('SnacksIndentScope SnacksIndentChunk', { fg = p.quiet })
+hl('SnacksPickerBorder SnacksPickerInputBorder SnacksPickerListBorder SnacksPickerPreviewBorder', 'FloatBorder')
+hl('BlinkCmpMenu BlinkCmpDoc BlinkCmpSignatureHelp', 'NormalFloat')
+hl('BlinkCmpMenuBorder BlinkCmpDocBorder BlinkCmpSignatureHelpBorder', 'FloatBorder')
+hl('BlinkCmpMenuSelection', 'PmenuSel')
+hl('BlinkCmpLabelMatch WhichKey', 'PmenuMatch')
+hl('BlinkCmpLabelDetail BlinkCmpLabelDescription BlinkCmpSource BlinkCmpGhostText WhichKeyDesc', { fg = p.sage })
+hl('BlinkCmpLabelDeprecated', { fg = p.quiet, strikethrough = true })
+hl('BlinkCmpKindFunction BlinkCmpKindMethod WhichKeyGroup', 'Function')
+hl('BlinkCmpKindStruct BlinkCmpKindClass BlinkCmpKindInterface', 'Type')
+hl('BlinkCmpKindKeyword WhichKeySeparator', 'Keyword')
+hl('BlinkCmpKindVariable', 'Identifier')
+hl('BlinkCmpSignatureHelpActiveParameter', 'LspSignatureActiveParameter')
+hl('GitSignsAdd GitSignsAddNr GitSignsAddLnInline SnacksPickerGitStatusAdded', 'Added')
+hl('GitSignsChange GitSignsChangeNr SnacksPickerGitStatusModified', 'Changed')
+hl('GitSignsDelete GitSignsTopdelete GitSignsChangedelete GitSignsDeleteNr SnacksPickerGitStatusDeleted', 'Removed')
+hl('GitSignsCurrentLineBlame', 'Comment')
+hl('GitSignsAddLn', 'DiffAdd')
+hl('GitSignsChangeLn', 'DiffChange')
+hl('GitSignsDeleteLn', 'DiffDelete')
+hl('RenderMarkdownCode RenderMarkdownCodeInline', { bg = p.panel })
+for i, color in ipairs { p.gold, p.jade, p.moss, p.mist, p.rose, p.peach } do
+  hl('RenderMarkdownH' .. i .. ' @markup.heading.' .. i, { fg = color, bold = true })
+  hl('RenderMarkdownH' .. i .. 'Bg', { bg = p.line })
+end

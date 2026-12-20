@@ -8,6 +8,7 @@ end
 pcall(function() require('vim._core.ui2').enable {} end)
 
 require 'options'
+vim.cmd.colorscheme 'kumo'
 require 'keymaps'
 require 'autocmds'
 require 'lsp'

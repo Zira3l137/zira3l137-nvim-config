@@ -4,7 +4,7 @@ return {
   config = function()
     require('lualine').setup {
       options = {
-        theme = 'horizon',
+        theme = 'kumo',
         icons_enabled = vim.g.have_nerd_font,
       },
       sections = {
